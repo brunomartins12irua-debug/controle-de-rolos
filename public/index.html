@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Controle de Rolos</title></head>
+<body>
+<h1>Controle de Rolos - Versão Windows</h1>
+<form id="rollForm" enctype="multipart/form-data">
+  <input name="name" placeholder="Nome do tecido" required>
+  <input name="color" placeholder="Cor" required>
+  <input name="quantity" type="number" placeholder="Quantidade" required>
+  <input name="notes" placeholder="Observação">
+  <input name="photo" type="file" accept="image/*">
+  <button type="submit">Adicionar Rolo</button>
+</form>
+<ul id="rollList"></ul>
+<script>
+const form = document.getElementById('rollForm');
+const list = document.getElementById('rollList');
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const fd = new FormData(form);
+  const res = await fetch('/api/rolls',{method:'POST',body:fd});
+  const roll = await res.json();
+  const li = document.createElement('li');
+  li.textContent = roll.name+' - '+roll.color+' - '+roll.quantity;
+  if(roll.photo){ const img=document.createElement('img'); img.src='/uploads/'+roll.photo; img.width=100; li.appendChild(img);}
+  list.appendChild(li);
+  form.reset();
+});
+</script>
+</body>
+</html>
